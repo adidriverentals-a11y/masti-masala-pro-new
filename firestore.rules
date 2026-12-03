@@ -25,6 +25,20 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // User-generated content reports: members may submit reports; only admins can review them.
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterUid == request.auth.uid
+        && request.resource.data.reportedUid is string
+        && request.resource.data.messageId is string
+        && request.resource.data.reason is string
+        && request.resource.data.reason.size() <= 120
+        && request.resource.data.reportedText is string
+        && request.resource.data.reportedText.size() <= 1500
+        && request.resource.data.status == 'pending';
+      allow read, update, delete: if isAdmin();
+    }
+
     match /profiles/{userId} {
       allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == userId
