@@ -11,6 +11,19 @@ Mobile-first black-and-gold Firebase social app foundation.
 - Payout request submission
 - GitHub Pages deployment workflow
 
+## Proposed Gems recharge catalogue (not yet live)
+
+| Gems | Proposed price (INR) | Label |
+|---:|---:|---|
+| 4,000 | ₹99 | Starter |
+| 8,100 | ₹200 | Popular |
+| 20,200 | ₹499 | Silver |
+| 40,500 | ₹999 | Gold |
+| 81,000 | ₹1,999 | Platinum |
+| 202,500 | ₹4,999 | Diamond VIP |
+
+These are proposed display prices only. Recharge buttons remain disabled until Google Play Billing products, secure purchase-token verification, refund handling, and a trusted wallet ledger are implemented. Do not credit Gems from client-side actions.
+
 ## Selected host commission split
 - Host / worker: **70%**
 - Agency: **30%**
