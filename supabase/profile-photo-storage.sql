@@ -20,7 +20,7 @@ on storage.objects for insert
 to authenticated
 with check (
   bucket_id = 'profile-photos'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
 );
 
 drop policy if exists "Members update own profile photo" on storage.objects;
@@ -29,11 +29,11 @@ on storage.objects for update
 to authenticated
 using (
   bucket_id = 'profile-photos'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
 )
 with check (
   bucket_id = 'profile-photos'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
 );
 
 drop policy if exists "Members delete own profile photo" on storage.objects;
@@ -42,5 +42,5 @@ on storage.objects for delete
 to authenticated
 using (
   bucket_id = 'profile-photos'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
 );
