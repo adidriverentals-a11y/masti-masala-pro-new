@@ -1,22 +1,22 @@
-# Masti Masala Pro
+# Masti Masala Pro — Fresh Firebase Build
 
-Mobile-first social app starter with Supabase email authentication and a basic community chat interface.
+Black-and-gold mobile-first social app foundation.
 
-## Current build
-- Responsive social app interface
-- Supabase email/password sign-up and sign-in
-- Authenticated community chat UI
-- Profile, Calls and Wallet sections (feature placeholders)
-- Database schema with row-level security in `supabase/schema.sql`
+## Included
+- Responsive black-and-gold interface
+- Firebase Email/Password signup and login
+- Auth-aware member dashboard
+- Firestore community messaging with live updates
+- Firestore security rules for messages and member profiles
+- GitHub Pages deployment workflow
 
-## Connect Supabase
-1. In Supabase SQL Editor, run `supabase/schema.sql`.
-2. In Supabase Authentication settings, enable Email sign-in and configure your deployed site URL.
-3. Open `index.html` and replace `YOUR_SUPABASE_URL` and `YOUR_SUPABASE_ANON_KEY` with the Project URL and anon/public key.
-4. Never place the Supabase service_role key in browser code.
+## Firebase setup
+1. In the NEW Firebase project, add a Web App and copy its web configuration.
+2. Paste the values into `firebase-config.js`. Never put an Admin SDK service-account key in browser code.
+3. In Firebase Authentication → Sign-in method, enable Email/Password.
+4. Create a Cloud Firestore database.
+5. Publish the rules from `firestore.rules` in Firestore → Rules.
+6. The GitHub Actions workflow deploys the static site to GitHub Pages when Pages is enabled for the repository.
 
-## Publish with GitHub Pages
-Repository Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save.
-
-## Not production-ready yet
-Voice/video calling needs WebRTC signaling and TURN infrastructure. Coin purchases require a secure server-side payment integration, verified webhooks, ledger, refunds and compliance checks. Admin permissions must be enforced server-side with audit logs. Do not accept real payments or claim calls are live until these are implemented and tested.
+## Not active yet
+Voice/video calling needs WebRTC signaling and TURN infrastructure. Coin purchases need secure server-side payment verification and a transaction ledger. Admin functions need server-side role enforcement and audit logs. This is a working foundation, not yet a finished production social network or Play Store AAB.
