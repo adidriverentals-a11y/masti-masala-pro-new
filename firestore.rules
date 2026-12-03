@@ -57,9 +57,16 @@ service cloud.firestore {
         && request.resource.data.calleeUid == resource.data.calleeUid;
       allow delete: if isAdmin();
       match /{candidateCollection}/{candidateId} {
-        allow read: if isCallParticipant()
+        // In a subcollection, resource.data is the ICE candidate document, not
+        // the parent call. Always authorize against the parent call document.
+        function isParentCallParticipant() {
+          return signedIn()
+            && (get(/databases/$(database)/documents/calls/$(callId)).data.callerUid == request.auth.uid
+              || get(/databases/$(database)/documents/calls/$(callId)).data.calleeUid == request.auth.uid);
+        }
+        allow read: if isParentCallParticipant()
           && (candidateCollection == 'offerCandidates' || candidateCollection == 'answerCandidates');
-        allow create: if isCallParticipant()
+        allow create: if isParentCallParticipant()
           && (candidateCollection == 'offerCandidates' || candidateCollection == 'answerCandidates')
           && request.resource.data.uid == request.auth.uid
           && request.resource.data.candidate is map;
