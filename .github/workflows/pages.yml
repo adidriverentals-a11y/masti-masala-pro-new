@@ -23,6 +23,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate web app JavaScript
+        run: node scripts/check-web.js
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
