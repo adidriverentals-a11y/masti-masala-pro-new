@@ -1,42 +1,37 @@
-# Masti Masala Pro — Firebase social + agency foundation
+# Masti Masala Pro — Hosts agency commission foundation
 
-Mobile-first black-and-gold social app foundation.
+Mobile-first black-and-gold Firebase social app foundation.
 
-## Working foundation
+## Included
 - Firebase Email/Password signup and login
-- Auth-aware member dashboard
-- Firestore community messaging
-- Editable member profile
-- Agency application for hosting, tasks, and referrals
-- Worker earnings view backed by an immutable earnings ledger
+- Community messaging and editable member profile
+- Host agency application (live hosting / gifts)
+- Host earnings view backed by an immutable earnings ledger
 - Payout request submission
 - GitHub Pages deployment workflow
 
-## Agency commission model
-The selected model supports all three work categories: live hosting/gifts, tasks, and referrals. Commission is custom and must be configured by the agency owner/admin in Firestore at `commissionSettings/default`. The UI displays the configured rate; it does not invent or calculate payouts from unverified activity.
+## Selected host commission split
+- Host / worker: **70%**
+- Agency: **30%**
+- Applies to eligible host earnings after verification and admin approval.
+- This is the requested proposed rate. It is not active for actual payments until the trusted admin configures and publishes it.
 
-### Collections
-- `agencyApplications/{uid}`: worker applications, initially pending
-- `commissionSettings/default`: admin-managed rate configuration
-- `workSubmissions/{id}`: worker-submitted evidence awaiting review
-- `earningsLedger/{id}`: immutable approved earning records
-- `payoutRequests/{id}`: worker payout requests, admin-settled
+## Firestore data model
+- `agencyApplications/{uid}`: host applications, initially pending
+- `commissionSettings/default`: trusted admin-managed rate configuration
+- `workSubmissions/{id}`: host work evidence awaiting review
+- `earningsLedger/{id}`: immutable approved earnings records
+- `payoutRequests/{id}`: payout requests, manually reviewed
 
-### Required security setup
+## Required secure activation
 1. Publish the current `firestore.rules` in Firebase Console → Firestore Database → Rules.
-2. Admin-only operations require a Firebase Authentication custom claim `admin: true`. Do not use a client-editable profile field as an admin role.
-3. Set custom claims only from a trusted Admin SDK environment (for example a protected Cloud Function or secure server). Never put a service-account key in this website.
-4. Create `commissionSettings/default` from a trusted admin environment, for example:
-   `{ "rates": { "hostingWorkerPercent": 80, "hostingAgencyPercent": 20, "tasksWorkerPercent": 80, "tasksAgencyPercent": 20, "referralsWorkerPercent": 80, "referralsAgencyPercent": 20 }, "currency": "INR" }`
-   These are example rates only. Replace them with the agency's approved custom rates; each worker/agency pair must total 100.
-5. Only trusted admin/server code may create `earningsLedger` entries after checking approved work, duplicate prevention, rate version, and calculation.
-6. Payout requests are requests only. Verify balance, identity, applicable tax/legal requirements, and payment details before manually paying and marking settled.
+2. Admin-only operations require Firebase Authentication custom claim `admin: true`. Set it only from a protected Admin SDK environment; never trust a client-editable role.
+3. From a trusted admin/server environment, create `commissionSettings/default` with:
+   `{ "rates": { "hostWorkerPercent": 70, "hostAgencyPercent": 30 }, "currency": "INR", "version": 1 }`
+4. Trusted server logic must verify host activity/gifts, prevent duplicate credits, calculate the 70/30 split, and create immutable ledger entries. Client code must never credit earnings or approve work.
+5. Verify payout balance and identity, then manually pay and reconcile requests until a compliant payment provider and backend are integrated.
 
-## Important production gaps
-This is not yet an automated payroll, payment processor, or full HiiClub clone. Secure commission calculation, work verification, admin review UI, audit logs, payout reconciliation, refunds/disputes, privacy/consent, age and safety controls, and a compliant payment provider need a trusted backend. Never collect UPI PINs, OTPs, passwords, or card credentials. Voice/video still needs WebRTC signaling and TURN infrastructure. Android AAB/Play Store release remains separate work.
+## Not production-ready yet
+The website currently provides host application and earnings/payout-request screens. It does not yet have a secure admin approval dashboard, automated gift revenue verification, server-side commission calculation, automatic payouts, or an integrated payment provider. No real money should be promised or paid based only on client-submitted data. Voice/video requires WebRTC signaling and TURN infrastructure. Android AAB/Play Store release remains separate work.
 
-## Firebase setup
-- Enable Email/Password in Authentication.
-- Create Cloud Firestore.
-- Publish `firestore.rules`.
-- Keep web config in `firebase-config.js`; never place Admin SDK secrets in client code.
+Never collect UPI PINs, OTPs, passwords, or card credentials. Complete applicable legal, tax, age-safety, privacy, and payment-provider checks before launching paid host work.
