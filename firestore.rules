@@ -62,7 +62,7 @@ service cloud.firestore {
 
     // Work submissions await review; members cannot approve their own work.
     match /workSubmissions/{submissionId} {
-      allow create: if signedIn()
+      allow create: if isEligibleHost()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.status == 'pending'
         && request.resource.data.workType == 'hosting'
@@ -82,7 +82,7 @@ service cloud.firestore {
 
     // Payout requests are created by the earning member and settled by admin.
     match /payoutRequests/{requestId} {
-      allow create: if signedIn()
+      allow create: if isEligibleHost()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.amount is number
         && request.resource.data.amount > 0
