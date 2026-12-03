@@ -1,9 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
     match /messages/{messageId} {
-      allow read: if request.auth != null;
-      allow create: if request.auth != null
+      allow read: if signedIn();
+      allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
@@ -11,10 +18,64 @@ service cloud.firestore {
         && request.resource.data.email is string;
       allow update, delete: if false;
     }
+
     match /profiles/{userId} {
-      allow read: if request.auth != null;
-      allow create, update: if request.auth != null && request.auth.uid == userId;
-      allow delete: if false;
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == userId;
+      allow delete: if isAdmin();
+    }
+
+    // Agency applications: workers can submit and read only their own application.
+    match /agencyApplications/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.status == 'pending'
+        && request.resource.data.workType in ['all', 'hosting', 'tasks', 'referrals'];
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // Rates are visible to members; only trusted admin custom claims can change them.
+    match /commissionSettings/{settingId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // Work submissions await review; members cannot approve their own work.
+    match /workSubmissions/{submissionId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'pending'
+        && request.resource.data.workType in ['hosting', 'tasks', 'referrals']
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 1000;
+      allow read: if signedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Earnings are immutable to workers; only admin/server can create ledger entries.
+    match /earningsLedger/{entryId} {
+      allow read: if signedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Payout requests are created by the earning member and settled by admin.
+    match /payoutRequests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 100000
+        && request.resource.data.upi is string
+        && request.resource.data.upi.size() <= 100
+        && request.resource.data.status == 'pending';
+      allow read: if signedIn()
+        && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
     }
   }
 }
