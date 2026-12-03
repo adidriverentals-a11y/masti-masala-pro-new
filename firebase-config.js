@@ -1,10 +1,11 @@
-// Paste the Web App config from the NEW Firebase project here.
-// Firebase web config values are public identifiers; never put Admin SDK/service-account secrets here.
+// Firebase Web App configuration for Masti Masala Pro.
+// These are public client-side identifiers, not Admin SDK secrets.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCqPWg5PxOjnifSqctD5ZKyupwkXc1lNWA",
+  authDomain: "masti-masala-pro-199fd.firebaseapp.com",
+  projectId: "masti-masala-pro-199fd",
+  storageBucket: "masti-masala-pro-199fd.firebasestorage.app",
+  messagingSenderId: "997006933657",
+  appId: "1:997006933657:web:4645096eb23cac63cc8208",
+  measurementId: "G-QC39VB0MET"
 };
