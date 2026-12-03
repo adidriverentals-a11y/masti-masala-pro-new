@@ -68,3 +68,23 @@ These are proposed display prices only. Recharge buttons remain disabled until G
 The website currently provides private member messaging, community messaging, profile discovery, likes/follows, host application and earnings/payout-request screens. It does not yet have a secure admin approval dashboard, automated gift revenue verification, server-side commission calculation, automatic payouts, or an integrated payment provider. No real money should be promised or paid based only on client-submitted data. One-to-one voice/video has a WebRTC signalling prototype and still requires TURN infrastructure and device-to-device testing. Group voice rooms, public live streaming, random matching, verified wallets, Play Billing and game backends are not production-enabled. Android AAB/Play Store release remains separate work.
 
 Never collect UPI PINs, OTPs, passwords, or card credentials. Complete applicable legal, tax, age-safety, privacy, and payment-provider checks before launching paid host work.
+
+## Latest repair and remaining activation steps
+
+The WebRTC call flow now queues remote ICE candidates until the remote session description is ready, reports connection failures more clearly, and handles remote tracks more defensively. The Firestore ICE-candidate subcollection rules now authorize access using the parent call document. These rule changes must still be published to the Firebase project before they take effect.
+
+### Publish the updated Firebase rules
+
+1. Open Firebase Console → your `masti-masala-pro-199fd` project → Firestore Database → Rules.
+2. Replace the rules with the repository's current `firestore.rules` and select **Publish**.
+3. Open Firestore Database → Indexes and create any composite indexes listed in `firestore.indexes.json` (or deploy them with Firebase CLI).
+4. If using Firebase CLI from a trusted computer with the correct project selected, run: `firebase deploy --only firestore:rules,firestore:indexes`.
+
+### Important launch blockers
+
+- Video calls still use a public STUN server only. A TURN relay with authenticated, preferably short-lived credentials is needed for reliable calls across restrictive mobile networks. Do not put a permanent TURN secret in browser code.
+- Supabase profile-photo upload requires the Firebase third-party auth provider to be configured in Supabase and the SQL in `supabase/profile-photo-storage.sql` to be run.
+- Random matching, public live streaming, group voice rooms, verified Gems wallet, real-money purchases, automatic payouts, and a production admin approval backend are not yet production-enabled.
+- The Android workflow creates build artifacts when successful. A Play Store release still needs a properly signed AAB, Play Console setup, privacy/safety review, and device testing.
+
+A JavaScript preflight check now runs before GitHub Pages and Android builds to catch duplicate declarations and syntax errors before deployment.
