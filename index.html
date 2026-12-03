@@ -89,7 +89,7 @@ async function openPrivateChat(uid,name){
  $("privateChatLog").textContent="Loading private messages…";openPanel("chat");
  if(stopPrivateMessages){stopPrivateMessages();stopPrivateMessages=null;}
  const thread=privateThreadId(me.uid,uid);
- const q=query(collection(db,"privateMessages"),where("threadId","==",thread),orderBy("createdAt","asc"),limit(100));
+ const q=query(collection(db,"privateMessages"),where("threadId","==",thread),where("participants","array-contains",me.uid),orderBy("createdAt","asc"),limit(100));
  stopPrivateMessages=onSnapshot(q,snap=>{
   const root=$("privateChatLog");root.replaceChildren();
   if(!snap.size){root.textContent="Say hello and start the conversation.";return;}
@@ -103,7 +103,7 @@ async function sendPrivateMessage(){
  if(!me||!activePrivateUid)return $("privateChatStatus").textContent="Select a member first.";
  if(!text)return;
  const btn=$("sendPrivateMessage");btn.disabled=true;
- try{await addDoc(collection(db,"privateMessages"),{threadId:privateThreadId(me.uid,activePrivateUid),fromUid:me.uid,toUid:activePrivateUid,text:text.slice(0,1500),createdAt:serverTimestamp()});$("privateMessageInput").value="";$("privateChatStatus").textContent="Message sent.";}
+ try{await addDoc(collection(db,"privateMessages"),{threadId:privateThreadId(me.uid,activePrivateUid),participants:[me.uid,activePrivateUid].sort(),fromUid:me.uid,toUid:activePrivateUid,text:text.slice(0,1500),createdAt:serverTimestamp()});$("privateMessageInput").value="";$("privateChatStatus").textContent="Message sent.";}
  catch(e){$("privateChatStatus").textContent="Message not sent: "+e.message;}
  finally{btn.disabled=false;}
 }
