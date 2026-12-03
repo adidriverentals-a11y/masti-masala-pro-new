@@ -67,6 +67,28 @@ service cloud.firestore {
       }
     }
 
+    // Private one-to-one messages. Queries must include participants array-contains
+    // the signed-in UID; only the two participants can read a thread's messages.
+    match /privateMessages/{messageId} {
+      allow read: if signedIn()
+        && resource.data.participants is list
+        && request.auth.uid in resource.data.participants
+        && resource.data.participants.size() == 2;
+      allow create: if signedIn()
+        && request.resource.data.fromUid == request.auth.uid
+        && request.resource.data.toUid is string
+        && request.resource.data.toUid != request.auth.uid
+        && request.resource.data.participants is list
+        && request.resource.data.participants.size() == 2
+        && request.auth.uid in request.resource.data.participants
+        && request.resource.data.toUid in request.resource.data.participants
+        && request.resource.data.threadId is string
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1500;
+      allow update, delete: if false;
+    }
+
     match /publicProfiles/{userId} {
       allow read: if signedIn();
       allow create, update: if signedIn() && request.auth.uid == userId
