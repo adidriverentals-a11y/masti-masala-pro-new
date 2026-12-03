@@ -122,7 +122,7 @@ async function endPublicLive(){
  $("liveRemoteVideos").replaceChildren();$("liveConnectionStatus").textContent="Live session ended.";
 }
 $("goLiveButton").onclick=startPublicLive;$("joinLiveButton").onclick=joinPublicLive;$("endLiveButton").onclick=endPublicLive;
-let livePreviewStream=null;
+
 async function startLivePreview(){
  const status=$("livePreviewStatus"),video=$("livePreview");
  if(!auth?.currentUser){status.textContent="Sign in first.";return;}
