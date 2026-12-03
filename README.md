@@ -11,6 +11,16 @@ Mobile-first black-and-gold Firebase social app foundation.
 - Payout request submission
 - GitHub Pages deployment workflow
 
+## Proposed host calling rates (not yet billed)
+
+| Host tier | Voice (Gems/min) | Video (Gems/min) |
+|---|---:|---:|
+| Normal | 1,800 | 2,500 |
+| Premium | 3,000 | 4,000 |
+| VIP | 5,000 | 7,000 |
+
+Proposed revenue split on eligible, verified call revenue: host 70%, agency 30%. These are display rates only; no Gems are deducted and no earnings are credited until secure wallet ledger, call-connected metering, explicit user consent, server-side settlement, refund handling, and call disconnect/reconciliation are implemented. Missed/rejected calls must not be billed.
+
 ## Proposed Gems recharge catalogue (not yet live)
 
 | Gems | Proposed price (INR) | Label |
