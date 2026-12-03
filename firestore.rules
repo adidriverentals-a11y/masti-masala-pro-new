@@ -39,6 +39,34 @@ service cloud.firestore {
       allow read, update, delete: if isAdmin();
     }
 
+    // WebRTC call documents: only the caller/callee can read or update a call.
+    match /calls/{callId} {
+      function isCallParticipant() {
+        return signedIn()
+          && (resource.data.callerUid == request.auth.uid
+            || resource.data.calleeUid == request.auth.uid);
+      }
+      allow create: if signedIn()
+        && request.resource.data.callerUid == request.auth.uid
+        && request.resource.data.calleeUid is string
+        && request.resource.data.calleeUid != request.auth.uid
+        && request.resource.data.status == 'ringing';
+      allow read: if isCallParticipant();
+      allow update: if isCallParticipant()
+        && request.resource.data.callerUid == resource.data.callerUid
+        && request.resource.data.calleeUid == resource.data.calleeUid;
+      allow delete: if isAdmin();
+      match /{candidateCollection}/{candidateId} {
+        allow read: if isCallParticipant()
+          && (candidateCollection == 'offerCandidates' || candidateCollection == 'answerCandidates');
+        allow create: if isCallParticipant()
+          && (candidateCollection == 'offerCandidates' || candidateCollection == 'answerCandidates')
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.candidate is map;
+        allow update, delete: if false;
+      }
+    }
+
     match /profiles/{userId} {
       allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == userId
