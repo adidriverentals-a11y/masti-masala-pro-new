@@ -37,7 +37,7 @@
 <div id="games" class="card hide"><div class="section-toolbar"><h3>Game</h3><span>🎁　💎</span></div><h3 class="home-section-title">Featured</h3><div class="game-card"><span>👑</span><b>Featured Game</b><small>Game lobby preview</small></div><h3 class="home-section-title">Recently Played</h3><div class="grid"><div class="game-card"><span>✈️</span><b>Air Force Star</b><small>Arcade preview</small></div><div class="game-card"><span>🎣</span><b>Fishing Game</b><small>Casual preview</small></div><div class="game-card"><span>🎰</span><b>Lucky Spin</b><small>Coming soon</small></div></div><h3 class="home-section-title">More Games</h3><div class="grid"><div class="game-card"><span>🃏</span><b>Memory Cards</b></div><div class="game-card"><span>🎲</span><b>Dice Game</b></div></div><p class="small">No betting or cash-out games are enabled.</p></div>
 <div id="follow" class="card hide"><div class="section-toolbar"><h3>Follow</h3><button class="secondary" style="width:auto" id="refreshMembers">Refresh</button></div><p class="muted">Discover real Masti Masala Pro members.</p><div id="followedMembers" class="small">Loading…</div><h3 class="home-section-title">Discover members</h3><div id="followDiscovery" class="small">Loading…</div></div>
 <div id="foryou" class="card hide"><h3>For You</h3><p class="muted">Recommended hosts, rooms aur popular members.</p><div class="grid"><div class="card">✨ Recommended creators <p class="small">Recommendation feed backend pending</p></div><div class="card">🔥 Trending rooms <p class="small">Live room discovery pending</p></div></div></div>
-<div id="live" class="card hide"><div class="slide-head"><button class="secondary back-home" data-tab="home">‹ Back</button><strong>🔴 Live Streaming</strong></div><p class="muted">Create a live broadcast preview. Public streaming will unlock after the secure streaming server is connected.</p><div class="card" style="background:#09080d"><video id="livePreview" autoplay muted playsinline style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#050505;border-radius:14px"></video><div class="grid"><button id="startLivePreview">📹 Start camera preview</button><button id="stopLivePreview" class="secondary" disabled>Stop preview</button></div><p id="livePreviewStatus" class="small">Camera is off. Start preview to check your camera and microphone permissions.</p></div><div class="card"><h3>Broadcast details</h3><label class="muted" for="liveTitle">Live title</label><input id="liveTitle" class="field" maxlength="70" placeholder="What are you going live about?"><label class="muted" for="liveCategory">Category</label><select id="liveCategory" class="field"><option>Chat & Hangout</option><option>Music</option><option>Gaming</option><option>Talent</option><option>Education</option></select><p class="small">Public Go Live, viewer playback, live chat, gifts and moderation need a secure SFU streaming provider and server-issued host/viewer tokens. Camera preview here is private to this device and is not broadcast.</p><button class="secondary" disabled>Publish Live — streaming server not connected</button></div><div class="card"><h3>Live now</h3><p class="small">No public broadcasts yet.</p></div></div>
+<div id="live" class="card hide"><div class="slide-head"><button class="secondary back-home" data-tab="home">‹ Back</button><strong>🔴 Live Streaming</strong></div><p class="muted">Create a live broadcast preview. Public streaming will unlock after the secure streaming server is connected.</p><div class="card" style="background:#09080d"><video id="livePreview" autoplay muted playsinline style="width:100%;aspect-ratio:16/9;object-fit:cover;background:#050505;border-radius:14px"></video><div class="grid"><button id="startLivePreview">📹 Start camera preview</button><button id="stopLivePreview" class="secondary" disabled>Stop preview</button></div><p id="livePreviewStatus" class="small">Camera is off. Start preview to check your camera and microphone permissions.</p></div><div class="card"><h3>Broadcast details</h3><label class="muted" for="liveTitle">Live title</label><input id="liveTitle" class="field" maxlength="70" placeholder="What are you going live about?"><label class="muted" for="liveCategory">Category</label><select id="liveCategory" class="field"><option>Chat & Hangout</option><option>Music</option><option>Gaming</option><option>Talent</option><option>Education</option></select><label class="muted" for="liveTokenServerId">LiveKit development token server ID</label><input id="liveTokenServerId" class="field" placeholder="Paste Token Server ID from LiveKit Cloud"><p class="small">Testing mode only. Never use the development token server for public production launch; move to a protected server token endpoint first.</p><div class="grid"><button id="goLiveButton">🔴 Go Live</button><button id="joinLiveButton" class="secondary">Join a Live</button><button id="endLiveButton" class="secondary" disabled>End Live</button></div><label class="muted" for="joinLiveRoom">Room code to watch</label><input id="joinLiveRoom" class="field" placeholder="Enter host's room code"><p id="liveRoomCode" class="small">Room code will appear here when you start a broadcast.</p><p id="liveConnectionStatus" class="small">Add your LiveKit token server ID to connect.</p><div id="liveRemoteVideos" class="grid"></div></div><div class="card"><h3>Live now</h3><p class="small">Share your room code with viewers for this test. Public discovery and in-app listing need the production token service and room directory.</p></div></div>
 <div id="party" class="card hide"><h3>Party Rooms</h3><p class="muted">Group hangouts with multiple voice seats, room chat and host controls.</p><div class="grid"><div class="card"><h3>🎙️ Create Party</h3><p class="small">Multi-user audio room server not connected yet.</p><button class="secondary" disabled>Create Room — setup pending</button></div><div class="card"><h3>Popular Rooms</h3><p class="small">No public rooms yet.</p></div></div></div>
 <div id="voicerooms" class="card hide"><h3>Voice Rooms Online</h3><p class="muted">Group voice rooms with speaker seats, mute controls and room chat.</p><div class="card"><h3>Room lobby</h3><p class="small">Voice-room backend and multi-user audio SFU are required. Existing one-to-one WebRTC calling is separate.</p><button class="secondary" disabled>Join Voice Room — setup pending</button></div></div>
 <div id="videochat" class="card hide"><h3>Video Chat With Real People</h3><p class="muted">Member discovery, consent-based matching and one-to-one video calls.</p><p class="small">Current one-to-one call prototype is available under Calls using the other member's Firebase UID. Random matching, chat history and call history are not yet connected.</p><button onclick="document.querySelector('[data-tab=calls]').click()">Open one-to-one Calls</button></div>
@@ -73,6 +73,55 @@ const tileIds=["live","party","videochat","chat","wallet","monthlycard","blackge
 const tileIcons={live:"🔴",party:"🎙️",videochat:"📹",chat:"💬",wallet:"💎",blackgems:"🖤",beans:"🫘",ilike:"💗",likeme:"💞",svip:"👑",level:"🏆",games:"🎮",follow:"👥",foryou:"✨",voicerooms:"🎧",calls:"📞",profile:"👤",agency:"🌟",admin:"🛡️"};
 const homeTiles=$("homeTiles");if(homeTiles){homeTiles.innerHTML=tileIds.filter(id=>id!=="agency"&&id!=="admin").map(id=>'<button class="feature-tile" data-open="'+id+'"><span>'+tileIcons[id]+'</span><b>'+panelNames[id]+'</b><small>Open section →</small></button>').join("");}
 document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openPanel(b.dataset.open));$("refreshMembers").onclick=()=>{loadPublicMembers();loadMemberLists();};
+let livePreviewStream=null,liveKitRoom=null,liveKitSdk=null,liveRoomRole=null;
+async function connectLiveRoom(role,roomName){
+ const status=$("liveConnectionStatus"),tokenServerId=$("liveTokenServerId").value.trim();
+ if(!auth?.currentUser){status.textContent="Sign in first.";return;}
+ if(!tokenServerId){status.textContent="Paste the LiveKit development token server ID first.";return;}
+ try{
+  status.textContent="Connecting to LiveKit…";
+  if(!liveKitSdk)liveKitSdk=await import("https://esm.sh/livekit-client@2");
+  const {Room,TokenSource,RoomEvent,Track}=liveKitSdk;
+  const source=TokenSource.developmentTokenServer(tokenServerId);
+  const {serverUrl,participantToken}=await source.fetch({roomName});
+  liveKitRoom=new Room({adaptiveStream:true,dynacast:true});
+  liveKitRoom.on(RoomEvent.TrackSubscribed,(track,publication,participant)=>{
+   const el=track.attach();el.style.width="100%";el.style.borderRadius="12px";el.autoplay=true;el.playsInline=true;
+   if(track.kind==="video")$("liveRemoteVideos").appendChild(el);
+   else el.style.display="none";
+  });
+  liveKitRoom.on(RoomEvent.TrackUnsubscribed,track=>track.detach().forEach(el=>el.remove()));
+  liveKitRoom.on(RoomEvent.Disconnected,()=>{status.textContent="Disconnected from live room.";});
+  await liveKitRoom.connect(serverUrl,participantToken);
+  liveRoomRole=role;
+  if(role==="host"){
+   await liveKitRoom.localParticipant.setCameraEnabled(true);
+   await liveKitRoom.localParticipant.setMicrophoneEnabled(true);
+   status.textContent="You are LIVE in test mode. Share the room code with viewers.";
+   $("liveRoomCode").textContent="Room code: "+roomName;
+   $("endLiveButton").disabled=false;$("goLiveButton").disabled=true;
+  }else{
+   status.textContent="Joined live room. Waiting for the host's video…";
+   $("endLiveButton").disabled=false;$("joinLiveButton").disabled=true;
+  }
+  if(livePreviewStream){livePreviewStream.getTracks().forEach(t=>t.stop());livePreviewStream=null;$("livePreview").srcObject=null;$("startLivePreview").disabled=false;$("stopLivePreview").disabled=true;}
+ }catch(e){status.textContent="Live connection failed: "+(e?.message||e);if(liveKitRoom){try{await liveKitRoom.disconnect();}catch{}liveKitRoom=null;}}
+}
+async function startPublicLive(){
+ const title=$("liveTitle").value.trim();if(!title){$("liveConnectionStatus").textContent="Enter a live title first.";return;}
+ const roomName="mm-"+auth.currentUser.uid.slice(0,8)+"-"+Date.now().toString(36);
+ await connectLiveRoom("host",roomName);
+}
+async function joinPublicLive(){
+ const roomName=$("joinLiveRoom").value.trim();if(!roomName){$("liveConnectionStatus").textContent="Enter the host's room code.";return;}
+ await connectLiveRoom("viewer",roomName);
+}
+async function endPublicLive(){
+ if(liveKitRoom){try{await liveKitRoom.disconnect();}catch{}liveKitRoom=null;}
+ liveRoomRole=null;$("endLiveButton").disabled=true;$("goLiveButton").disabled=false;$("joinLiveButton").disabled=false;
+ $("liveRemoteVideos").replaceChildren();$("liveConnectionStatus").textContent="Live session ended.";
+}
+$("goLiveButton").onclick=startPublicLive;$("joinLiveButton").onclick=joinPublicLive;$("endLiveButton").onclick=endPublicLive;
 let livePreviewStream=null;
 async function startLivePreview(){
  const status=$("livePreviewStatus"),video=$("livePreview");
@@ -87,7 +136,7 @@ async function startLivePreview(){
  }catch(e){status.textContent="Could not start camera: "+e.message;}
 }
 function stopLivePreview(){
- if(livePreviewStream){livePreviewStream.getTracks().forEach(t=>t.stop());livePreviewStream=null;}
+ if(liveKitRoom){liveKitRoom.disconnect();liveKitRoom=null;}if(livePreviewStream){livePreviewStream.getTracks().forEach(t=>t.stop());livePreviewStream=null;}
  $("livePreview").srcObject=null;$("startLivePreview").disabled=false;$("stopLivePreview").disabled=true;
  $("livePreviewStatus").textContent="Camera preview stopped.";
 }
