@@ -6,26 +6,26 @@
 <section class="hero"><div class="tag">A NEW WAY TO CONNECT</div><h1>Good vibes.<br><span class="gold">Real connections.</span></h1><p class="muted">Meet people, share moments and enjoy your own social space.</p></section>
 <div id="status">Firebase setup is required before accounts and chat can go live.</div>
 <section id="auth" class="grid"><div class="card"><h2>Member login</h2><input class="field" id="email" type="email" placeholder="Email address" autocomplete="email"><input class="field" id="password" type="password" placeholder="Password" autocomplete="current-password"><button id="login">Sign in</button><button id="signup" class="secondary">Create account</button><p class="small">Use your email and a strong password.</p></div><div class="card"><h2>The experience</h2><p>✦ Private member profiles</p><p>✦ Community messaging</p><p>✦ Voice and video rooms</p><p>✦ Coin wallet and gifts</p><p class="small">Calling, payments and admin controls will be enabled only after secure backend setup and testing.</p></div></section>
-<section id="dashboard" class="hide"><div class="head"><h2>Member dashboard</h2><button id="logout" class="secondary" style="width:auto">Sign out</button></div><div class="tabs"><button data-tab="chat">Messages</button><button data-tab="profile">My profile</button><button data-tab="calls">Calls</button><button data-tab="wallet">Wallet</button><button data-tab="agency">Agency</button></div>
+<section id="dashboard" class="hide"><div class="head"><h2>Member dashboard</h2><button id="logout" class="secondary" style="width:auto">Sign out</button></div><div class="tabs"><button data-tab="chat">Messages</button><button data-tab="profile">My profile</button><button data-tab="calls">Calls</button><button data-tab="wallet">Wallet</button><button data-tab="agency">Agency</button><button id="adminTab" data-tab="admin" class="hide">Admin Panel</button></div>
 <div id="chat" class="card"><h3>Community messages</h3><div id="chatlog" class="chatlog"></div><input id="message" class="field" maxlength="1500" placeholder="Write a message…"><button id="send">Send message</button></div>
-<div id="profile" class="card hide"><h3>My profile</h3><p id="useremail"></p><label for="displayName" class="muted">Display name</label><input id="displayName" class="field" maxlength="40" placeholder="Your display name"><label for="bio" class="muted">About you</label><textarea id="bio" class="field" maxlength="240" rows="3" placeholder="Write a short bio"></textarea><button id="saveProfile">Save profile</button><p id="profileStatus" class="small">Your profile is private to your account until profile discovery is added.</p></div>
-<div id="agency" class="card hide"><h3>Agency & Commission</h3><p class="muted">Host live sessions, engage with members and earn from approved gifts. The selected proposed split is 70% host / 30% agency.</p><label class="muted" for="agencyName">Your display name</label><input id="agencyName" class="field" maxlength="50" placeholder="Name"><label class="muted" for="agencyPhone">Contact number</label><input id="agencyPhone" class="field" maxlength="20" placeholder="Phone number"><label class="muted" for="agencyWork">Agency role</label><select id="agencyWork" class="field"><option value="hosting">Host / Live gifts</option></select><button id="applyAgency">Apply to join agency</button><p id="agencyStatus" class="small">Application status: not submitted</p><div class="card"><h3>My earnings</h3><p id="commissionRate" class="muted">Host share: 70% · Agency share: 30% (proposed; pending admin activation)</p><p id="agencyTotals">Recorded worker earnings: ₹0</p><div id="earningRows" class="small">No earnings recorded yet.</div></div><div class="card"><h3>Request payout</h3><input id="payoutAmount" class="field" type="number" min="1" step="1" placeholder="Amount in INR"><input id="payoutUpi" class="field" maxlength="100" placeholder="UPI ID (never enter UPI PIN or OTP)"><button id="requestPayout">Submit payout request</button><p id="payoutStatus" class="small">Payout requests are manually reviewed.</p></div></div><div id="calls" class="card hide"><h3>Voice & video</h3><p class="muted">This module is not active yet. It needs WebRTC signaling, call invitations, TURN relay credentials and abuse-reporting controls. No fake connected status is shown.</p></div>
+<div id="profile" class="card hide"><h3>My profile</h3><p id="useremail"></p><p id="userUid" class="small"></p><label for="displayName" class="muted">Display name</label><input id="displayName" class="field" maxlength="40" placeholder="Your display name"><label for="bio" class="muted">About you</label><textarea id="bio" class="field" maxlength="240" rows="3" placeholder="Write a short bio"></textarea><button id="saveProfile">Save profile</button><p id="profileStatus" class="small">Your profile is private to your account until profile discovery is added.</p></div>
+<div id="agency" class="card hide"><h3>Agency & Commission</h3><p class="muted">Host live sessions, engage with members and earn from approved gifts. The selected proposed split is 70% host / 30% agency.</p><label class="muted" for="agencyName">Your display name</label><input id="agencyName" class="field" maxlength="50" placeholder="Name"><label class="muted" for="agencyPhone">Contact number</label><input id="agencyPhone" class="field" maxlength="20" placeholder="Phone number"><label class="muted" for="agencyWork">Agency role</label><select id="agencyWork" class="field"><option value="hosting">Host / Live gifts</option></select><button id="applyAgency">Apply to join agency</button><p id="agencyStatus" class="small">Application status: not submitted</p><div class="card"><h3>My earnings</h3><p id="commissionRate" class="muted">Host share: 70% · Agency share: 30% (proposed; pending admin activation)</p><p id="agencyTotals">Recorded worker earnings: ₹0</p><div id="earningRows" class="small">No earnings recorded yet.</div></div><div class="card"><h3>Request payout</h3><input id="payoutAmount" class="field" type="number" min="1" step="1" placeholder="Amount in INR"><input id="payoutUpi" class="field" maxlength="100" placeholder="UPI ID (never enter UPI PIN or OTP)"><button id="requestPayout">Submit payout request</button><p id="payoutStatus" class="small">Payout requests are manually reviewed.</p></div></div><div id="admin" class="card hide"><h3>Admin Control Panel</h3><p class="muted">Only trusted Firebase administrators can review applications and requests.</p><button id="refreshAdmin" class="secondary">Refresh admin data</button><div id="adminStatus" class="small">Checking administrator access…</div><h3>Host applications</h3><div id="adminApplications" class="small">No data loaded.</div><h3>Work submissions</h3><div id="adminWork" class="small">No data loaded.</div><h3>Payout requests</h3><div id="adminPayouts" class="small">No data loaded.</div></div><div id="calls" class="card hide"><h3>Voice & video</h3><p class="muted">This module is not active yet. It needs WebRTC signaling, call invitations, TURN relay credentials and abuse-reporting controls. No fake connected status is shown.</p></div>
 <div id="wallet" class="card hide"><h3>Coins & gifts</h3><p class="muted">Wallet/recharge is not active yet. Payments must be verified server-side with a transaction ledger, refunds and compliant payment provider integration.</p></div></section><footer>Masti Masala Pro • Black & Gold Edition</footer></main>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,where,orderBy,limit,onSnapshot,serverTimestamp,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,getIdTokenResult} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,query,where,orderBy,limit,onSnapshot,serverTimestamp,doc,getDoc,setDoc,getDocs,updateDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import {firebaseConfig} from "./firebase-config.js";
 const configured=!!firebaseConfig?.apiKey&&firebaseConfig.apiKey!=="PASTE_FIREBASE_API_KEY";
 const $=id=>document.getElementById(id),say=t=>$("status").textContent=t;
-let auth,db,stopMessages=null;
+let auth,db,stopMessages=null,isTrustedAdmin=false;
 if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{show(user);if(user)say("Connected to Masti Masala Pro.");else say("Firebase is ready. Sign in or create an account.");});}
-async function show(user){$("auth").classList.toggle("hide",!!user);$("dashboard").classList.toggle("hide",!user);if(user){$("useremail").textContent=user.email||"";listenMessages();await loadProfile(user);await initAgency();}else if(stopMessages){stopMessages();stopMessages=null;}}
-async function loadProfile(user){try{const ref=doc(db,"profiles",user.uid),snap=await getDoc(ref);$("displayName").value=snap.exists()?(snap.data().displayName||""):(user.email?.split("@")[0]||"");$("bio").value=snap.exists()?(snap.data().bio||""):"";}catch(e){$("profileStatus").textContent="Profile could not load: "+e.message;}}
+async function show(user){$("auth").classList.toggle("hide",!!user);$("dashboard").classList.toggle("hide",!user);if(user){$("useremail").textContent=user.email||"";listenMessages();await loadProfile(user);await initAgency();await checkAdmin(user);}else if(stopMessages){stopMessages();stopMessages=null;}}
+async function loadProfile(user){try{$("userUid").textContent="Firebase UID: "+user.uid;const ref=doc(db,"profiles",user.uid),snap=await getDoc(ref);$("displayName").value=snap.exists()?(snap.data().displayName||""):(user.email?.split("@")[0]||"");$("bio").value=snap.exists()?(snap.data().bio||""):"";}catch(e){$("profileStatus").textContent="Profile could not load: "+e.message;}}
 $("saveProfile").onclick=async()=>{const user=auth?.currentUser;if(!user)return;$("profileStatus").textContent="Saving…";try{await setDoc(doc(db,"profiles",user.uid),{uid:user.uid,displayName:$("displayName").value.trim().slice(0,40),bio:$("bio").value.trim().slice(0,240),updatedAt:serverTimestamp()},{merge:true});$("profileStatus").textContent="Profile saved successfully.";}catch(e){$("profileStatus").textContent="Profile save failed: "+e.message;}};
 async function doAuth(mode){if(!configured)return say("Firebase config is not connected yet. Add your new project's web config in firebase-config.js.");const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6)return say("Enter a valid email and password (at least 6 characters).");try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);say("Welcome to Masti Masala Pro.");}catch(e){say(e.message);}}
 $("login").onclick=()=>doAuth("login");$("signup").onclick=()=>doAuth("signup");$("logout").onclick=async()=>{if(auth)await signOut(auth);};
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>["chat","profile","calls","wallet","agency"].forEach(id=>$(id).classList.toggle("hide",id!==b.dataset.tab)));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>["chat","profile","calls","wallet","agency","admin"].forEach(id=>$(id).classList.toggle("hide",id!==b.dataset.tab)));
 function listenMessages(){if(!db||stopMessages)return;const q=query(collection(db,"messages"),orderBy("createdAt","desc"),limit(50));stopMessages=onSnapshot(q,snap=>{$("chatlog").replaceChildren();snap.docs.reverse().forEach(d=>{const v=d.data(),p=document.createElement("p");p.textContent=(v.email||"Member")+": "+v.text;$("chatlog").append(p);});},e=>say("Chat: "+e.message));}
 $("send").onclick=async()=>{if(!auth?.currentUser)return say("Please sign in first.");const text=$("message").value.trim();if(!text)return;try{await addDoc(collection(db,"messages"),{uid:auth.currentUser.uid,email:auth.currentUser.email||"Member",text,createdAt:serverTimestamp()});$("message").value="";}catch(e){say("Message could not be sent: "+e.message);}};
 if(!configured)say("Firebase setup needed: paste the new project's web app config into firebase-config.js.");
@@ -34,3 +34,69 @@ async function initAgency(){const u=auth?.currentUser;if(!u||!db)return;try{cons
 $("applyAgency").onclick=async()=>{const u=auth?.currentUser;if(!u)return;$("agencyStatus").textContent="Submitting…";try{await setDoc(doc(db,"agencyApplications",u.uid),{uid:u.uid,name:$("agencyName").value.trim().slice(0,50),phone:$("agencyPhone").value.trim().slice(0,20),workType:"hosting",status:"pending",createdAt:serverTimestamp()},{merge:true});$("agencyStatus").textContent="Application submitted. Awaiting admin review.";}catch(e){$("agencyStatus").textContent="Could not submit: "+e.message;}};
 $("requestPayout").onclick=async()=>{const u=auth?.currentUser,n=Number($("payoutAmount").value),upi=$("payoutUpi").value.trim();if(!u)return;if(!Number.isFinite(n)||n<=0||!upi){$("payoutStatus").textContent="Enter a valid amount and UPI ID.";return;}$("payoutStatus").textContent="Submitting…";try{await addDoc(collection(db,"payoutRequests"),{uid:u.uid,amount:n,upi,status:"pending",createdAt:serverTimestamp()});$("payoutStatus").textContent="Payout request submitted for admin review.";$("payoutAmount").value="";}catch(e){$("payoutStatus").textContent="Request failed: "+e.message;}};
 </script></body></html>
+async function checkAdmin(user){
+  try {
+    const token=await getIdTokenResult(user,true);
+    isTrustedAdmin=token.claims.admin===true;
+    $("adminTab").classList.toggle("hide",!isTrustedAdmin);
+    $("adminStatus").textContent=isTrustedAdmin?"Verified administrator access.":"This account is not configured as an administrator.";
+  } catch(e) {
+    isTrustedAdmin=false;
+    $("adminTab").classList.add("hide");
+    $("adminStatus").textContent="Admin check failed: "+e.message;
+  }
+}
+const adminBox=(root,title,details,actions=[])=>{
+  const card=document.createElement("div");card.className="card";
+  const h=document.createElement("h4");h.textContent=title;card.append(h);
+  const p=document.createElement("p");p.className="small";p.textContent=details;card.append(p);
+  actions.forEach(a=>{const b=document.createElement("button");b.className="secondary";b.style.width="auto";b.textContent=a.label;b.onclick=a.run;card.append(b);});
+  root.append(card);
+};
+async function refreshAdmin(){
+  if(!isTrustedAdmin||!auth?.currentUser){$("adminStatus").textContent="Admin access required.";return;}
+  $("adminStatus").textContent="Loading pending records…";
+  for(const id of ["adminApplications","adminWork","adminPayouts"]) $(id).replaceChildren();
+  try{
+    const [apps,works,payouts]=await Promise.all([
+      getDocs(query(collection(db,"agencyApplications"),where("status","==","pending"),limit(100))),
+      getDocs(query(collection(db,"workSubmissions"),where("status","==","pending"),limit(100))),
+      getDocs(query(collection(db,"payoutRequests"),where("status","==","pending"),limit(100)))
+    ]);
+    apps.forEach(s=>{
+      const v=s.data();
+      adminBox($("adminApplications"),v.name||"Host application",(v.phone||"No phone")+" · UID "+v.uid,[
+        {label:"Approve",run:()=>reviewRecord("agencyApplications",s.id,"approved")},
+        {label:"Reject",run:()=>reviewRecord("agencyApplications",s.id,"rejected")}
+      ]);
+    });
+    works.forEach(s=>{
+      const v=s.data();
+      adminBox($("adminWork"),v.workType||"Work submission",(v.description||"No description")+" · UID "+v.uid,[
+        {label:"Approve",run:()=>reviewRecord("workSubmissions",s.id,"approved")},
+        {label:"Reject",run:()=>reviewRecord("workSubmissions",s.id,"rejected")}
+      ]);
+    });
+    payouts.forEach(s=>{
+      const v=s.data();
+      const upi=String(v.upi||"");
+      adminBox($("adminPayouts"),"Payout ₹"+Number(v.amount||0).toFixed(2),"UPI: "+(upi.length>4?"••••"+upi.slice(-4):"hidden")+" · UID "+v.uid,[
+        {label:"Mark paid",run:()=>reviewRecord("payoutRequests",s.id,"paid")},
+        {label:"Reject",run:()=>reviewRecord("payoutRequests",s.id,"rejected")}
+      ]);
+    });
+    if(!apps.size)$("adminApplications").textContent="No pending host applications.";
+    if(!works.size)$("adminWork").textContent="No pending work submissions.";
+    if(!payouts.size)$("adminPayouts").textContent="No pending payout requests.";
+    $("adminStatus").textContent="Loaded "+apps.size+" applications, "+works.size+" work submissions and "+payouts.size+" payout requests.";
+  }catch(e){$("adminStatus").textContent="Could not load admin data: "+e.message;}
+}
+async function reviewRecord(collectionName,id,status){
+  if(!isTrustedAdmin)return;
+  try{
+    await updateDoc(doc(db,collectionName,id),{status,reviewedAt:serverTimestamp(),reviewedBy:auth.currentUser.uid});
+    $("adminStatus").textContent="Record updated: "+status+". Refresh to see remaining requests.";
+    await refreshAdmin();
+  }catch(e){$("adminStatus").textContent="Update failed: "+e.message;}
+}
+$("refreshAdmin").onclick=refreshAdmin;
