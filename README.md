@@ -4,7 +4,8 @@ Mobile-first black-and-gold Firebase social app foundation.
 
 ## Included
 - Firebase Email/Password signup and login
-- Community messaging and editable member profile
+- Community messaging, private one-to-one member chat, and editable member profile
+- Like / Like Me / Follow discovery with profile cards and quick call shortcuts
 - Host agency application (live hosting / gifts)
 - Host earnings view backed by an immutable earnings ledger
 - Payout request submission
@@ -25,13 +26,14 @@ Mobile-first black-and-gold Firebase social app foundation.
 
 ## Required secure activation
 1. Publish the current `firestore.rules` in Firebase Console → Firestore Database → Rules.
-2. Admin-only operations require Firebase Authentication custom claim `admin: true`. Set it only from a protected Admin SDK environment; never trust a client-editable role.
-3. From a trusted admin/server environment, create `commissionSettings/default` with:
+2. Publish `firestore.indexes.json` using Firebase CLI (`firebase deploy --only firestore:indexes`) or add the listed composite indexes in Firebase Console. Private chat and like/follow lists require these indexes.
+3. Admin-only operations require Firebase Authentication custom claim `admin: true`. Set it only from a protected Admin SDK environment; never trust a client-editable role.
+4. From a trusted admin/server environment, create `commissionSettings/default` with:
    `{ "rates": { "hostWorkerPercent": 70, "hostAgencyPercent": 30 }, "currency": "INR", "version": 1 }`
-4. Trusted server logic must verify host activity/gifts, prevent duplicate credits, calculate the 70/30 split, and create immutable ledger entries. Client code must never credit earnings or approve work.
-5. Verify payout balance and identity, then manually pay and reconcile requests until a compliant payment provider and backend are integrated.
+5. Trusted server logic must verify host activity/gifts, prevent duplicate credits, calculate the 70/30 split, and create immutable ledger entries. Client code must never credit earnings or approve work.
+6. Verify payout balance and identity, then manually pay and reconcile requests until a compliant payment provider and backend are integrated.
 
 ## Not production-ready yet
-The website currently provides host application and earnings/payout-request screens. It does not yet have a secure admin approval dashboard, automated gift revenue verification, server-side commission calculation, automatic payouts, or an integrated payment provider. No real money should be promised or paid based only on client-submitted data. Voice/video requires WebRTC signaling and TURN infrastructure. Android AAB/Play Store release remains separate work.
+The website currently provides private member messaging, community messaging, profile discovery, likes/follows, host application and earnings/payout-request screens. It does not yet have a secure admin approval dashboard, automated gift revenue verification, server-side commission calculation, automatic payouts, or an integrated payment provider. No real money should be promised or paid based only on client-submitted data. One-to-one voice/video has a WebRTC signalling prototype and still requires TURN infrastructure and device-to-device testing. Group voice rooms, public live streaming, random matching, verified wallets, Play Billing and game backends are not production-enabled. Android AAB/Play Store release remains separate work.
 
 Never collect UPI PINs, OTPs, passwords, or card credentials. Complete applicable legal, tax, age-safety, privacy, and payment-provider checks before launching paid host work.
