@@ -17,7 +17,6 @@ using (bucket_id = 'profile-photos');
 drop policy if exists "Members upload own profile photo" on storage.objects;
 create policy "Members upload own profile photo"
 on storage.objects for insert
-to authenticated
 with check (
   bucket_id = 'profile-photos'
   and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
@@ -26,7 +25,6 @@ with check (
 drop policy if exists "Members update own profile photo" on storage.objects;
 create policy "Members update own profile photo"
 on storage.objects for update
-to authenticated
 using (
   bucket_id = 'profile-photos'
   and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
@@ -39,7 +37,6 @@ with check (
 drop policy if exists "Members delete own profile photo" on storage.objects;
 create policy "Members delete own profile photo"
 on storage.objects for delete
-to authenticated
 using (
   bucket_id = 'profile-photos'
   and (storage.foldername(name))[1] = (select auth.jwt() ->> 'sub')
