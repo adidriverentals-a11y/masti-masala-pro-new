@@ -19,7 +19,7 @@ import {firebaseConfig} from "./firebase-config.js";
 const configured=!!firebaseConfig?.apiKey&&firebaseConfig.apiKey!=="PASTE_FIREBASE_API_KEY";
 const $=id=>document.getElementById(id),say=t=>$("status").textContent=t;
 let auth,db,stopMessages=null;
-if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{show(user);});}
+if(configured){const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);onAuthStateChanged(auth,user=>{show(user);if(user)say("Connected to Masti Masala Pro.");else say("Firebase is ready. Sign in or create an account.");});}
 function show(user){$("auth").classList.toggle("hide",!!user);$("dashboard").classList.toggle("hide",!user);if(user){$("useremail").textContent=user.email||"";listenMessages();}else if(stopMessages){stopMessages();stopMessages=null;}}
 async function doAuth(mode){if(!configured)return say("Firebase config is not connected yet. Add your new project's web config in firebase-config.js.");const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6)return say("Enter a valid email and password (at least 6 characters).");try{if(mode==="signup")await createUserWithEmailAndPassword(auth,email,password);else await signInWithEmailAndPassword(auth,email,password);say("Welcome to Masti Masala Pro.");}catch(e){say(e.message);}}
 $("login").onclick=()=>doAuth("login");$("signup").onclick=()=>doAuth("signup");$("logout").onclick=async()=>{if(auth)await signOut(auth);};
