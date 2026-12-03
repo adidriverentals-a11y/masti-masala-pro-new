@@ -11,15 +11,23 @@ Mobile-first black-and-gold Firebase social app foundation.
 - Payout request submission
 - GitHub Pages deployment workflow
 
-## Proposed host calling rates (not yet billed)
+## Proposed video-only calling rates (not yet billed)
 
-| Host tier | Voice (Gems/min) | Video (Gems/min) |
-|---|---:|---:|
-| Normal | 1,800 | 2,500 |
-| Premium | 3,000 | 4,000 |
-| VIP | 5,000 | 7,000 |
+| Host tier | Video (Gems/min) |
+|---|---:|
+| Normal | 2,500 |
+| Premium | 4,000 |
+| VIP | 7,000 |
 
-Proposed revenue split on eligible, verified call revenue: host 70%, agency 30%. These are display rates only; no Gems are deducted and no earnings are credited until secure wallet ledger, call-connected metering, explicit user consent, server-side settlement, refund handling, and call disconnect/reconciliation are implemented. Missed/rejected calls must not be billed.
+There is no separate voice-only calling service. Proposed revenue split on eligible, verified host gift revenue: host 70%, agency 30%. These are display rates only; no Gems are deducted and no earnings are credited until secure wallet ledger, gift purchase/spend verification, explicit user consent, server-side settlement, refund handling, and payout reconciliation are implemented. Missed/rejected calls must not be billed.
+
+## Proposed virtual gifts (not yet active)
+
+| Gift | Value |
+|---|---:|
+| Rose | 10 Gems |
+| Heart | 50 Gems |
+| Crown | 200 Gems |
 
 ## Proposed Gems recharge catalogue (not yet live)
 
